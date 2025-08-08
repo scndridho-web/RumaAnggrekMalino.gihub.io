@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rumah Anggrek Malino</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #ffc0cb;
+      color: #333;
+      position: relative;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%23ffc0cb"/><text x="50%" y="50%" font-family="Arial" font-size="40" fill="rgba(255,255,255,0.2)" text-anchor="middle" dominant-baseline="middle" transform="rotate(-45 200 200)">CUSTOD ANGGREK</text></svg>');
+    }
+
+    header {
+      background: #ff69b4;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    nav {
+      background: #ffb6c1;
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    nav a:hover {
+      color: #8b008b;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .main-content {
+      position: relative;
+      z-index: 1;
+      background-color: rgba(255, 255, 255, 0.8);
+      margin: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      min-height: calc(100vh - 200px);
+    }
+
+    section {
+      display: none;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      margin: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    section.active {
+      display: block;
+    }
+
+    #beranda img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    #alamat {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255,255,255,0.7);
+      padding: 8px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .galeri {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .bunga-item {
+      width: 200px;
+      background: #fff0f5;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .bunga-item:hover {
+      transform: scale(1.05);
+    }
+
+    .bunga-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .popup {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      display: none;
+    }
+
+    .popup img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .popup.active {
+      display: flex;
+    }
+
+    input[type="file"], input[type="text"], button {
+      display: block;
+      margin: 10px 0;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ffb6c1;
+    }
+
+    button {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #8b008b;
+    }
+
+    footer {
+      text-align: center;
+      background: #ff69b4;
+      color: white;
+      padding: 10px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* Tombol Delete */
+    .delete-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: #ff0000;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 25px;
+      height: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 3;
+    }
+    
+    .bunga-item:hover .delete-btn {
+      opacity: 1;
+    }
+    
+    .delete-btn:hover {
+      background: #cc0000;
+    }
+
+    /* Watermark */
+    .watermark {
+      position: fixed;
+      bottom: 15px;
+      left: 15px;
+      width: 150px;
+      opacity: 0.1;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .upload-container {
+      background: rgba(255,255,255,0.8);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Rumah Anggrek Malino</h1>
+  </header> 
+
+  <nav>
+    <a href="#" onclick="tampil('beranda')">Beranda</a>
+    <a href="#" onclick="tampil('tentang')">Tentang Kami</a>
+    <a href="#" onclick="tampil('kontak')">Kontak</a>
+    <a href="#" onclick="tampil('galeri')">Galeri</a>
+  </nav>
+
+  <div class="main-content">
+    <section id="beranda" class="active">
+      <h2>Selamat Datang di Rumah Anggrek Malino</h2>
+      <div class="upload-container">
+        <img src="" id="gambarToko" alt="Foto Toko Anda Akan Tampil Di Sini">
+        <input type="file" accept="image/*" onchange="uploadFotoToko(event)">
+      </div>
+      <div id="alamat">Jl. Pendidikan Malino</div>
+    </section>
+
+    <section id="tentang">
+      <h2>Tentang Kami</h2>
+      <p>Rumah Anggrek Malino adalah toko/gh, yang menyediakan berbagai jenis bunga anggrek yang berasal dari daerah daerah yang berbeda dan juga jenis yang berbeda juga tentunya. Anggrek yang kami sediakan tidak hanya anggrek lokal tetapi anggrek anggrek kami juga banyak berasal dar luar pulau Sulawesi seperti, Jawa, Papua, Kalimantan dan luar negeri juga, yang tentunya anggrek anggrek kami adalah anggrek anggrek yang cantik/indah.</p>
+    </section>
+
+    <section id="kontak">
+      <h2>Kontak Kami</h2>
+      <p>Instagram: <i>(belum ditentukan)</i></p>
+      <p>WhatsApp: <a href="https://wa.me/6285796050492" target="_blank">085796050492</a></p>
+    </section>
+
+    <section id="galeri">
+      <h2>Galeri Stok Bunga Anggrek</h2>
+      <div class="upload-container">
+        <input type="file" id="fileInput" accept="image/*">
+        <input type="text" id="namaBunga" placeholder="Masukkan nama bunga">
+        <button onclick="tambahBunga()">Upload Bunga</button>
+      </div>
+      <div class="galeri" id="daftarBunga"></div>
+    </section>
+  </div>
+
+  <!-- Pop-up Preview -->
+  <div class="popup" id="popup" onclick="tutupPopup()">
+    <img id="popupImg" src="" alt="">
+  </div>
+
+  <!-- Watermark Logo -->
+  <svg class="watermark" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+    <text x="50%" y="50%" font-family="Arial" font-size="20" fill="rgba(0,0,0,0.1)" text-anchor="middle" dominant-baseline="middle">CUSTOD ANGGREK</text>
+  </svg>
+
+  <footer>
+    &copy; 2025 Rumah Anggrek Malino
+  </footer>
+
+  <script>
+    let bungaList = JSON.parse(localStorage.getItem('bungaList')) || [];
+
+    function tampil(id) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function uploadFotoToko(event) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem('fotoToko', reader.result);
+        document.getElementById('gambarToko').src = reader.result;
+      }
+      reader.readAsDataURL(event.target.files[0]);
+    }
+
+    function tambahBunga() {
+      const fileInput = document.getElementById('fileInput');
+      const nama = document.getElementById('namaBunga').value.trim();
+
+      if (!fileInput.files[0] || !nama) return alert('Pilih gambar dan isi nama bunga');
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        bungaList.push({ nama, foto: reader.result });
+        localStorage.setItem('bungaList', JSON.stringify(bungaList));
+        tampilkanBunga();
+        // Reset form
+        fileInput.value = '';
+        document.getElementById('namaBunga').value = '';
+      }
+      reader.readAsDataURL(fileInput.files[0]);
+    }
+
+    function hapusBunga(index) {
+      if (confirm('Apakah Anda yakin ingin menghapus bunga ini?')) {
+        bungaList.splice(index, 1);
+        localStorage.setItem('bungaList', JSON.stringify(bungaList));
+        tampilkanBunga();
+      }
+    }
+
+    function tampilkanBunga() {
+      const daftar = document.getElementById('daftarBunga');
+      daftar.innerHTML = '';
+      bungaList.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'bunga-item';
+        div.innerHTML = `
+          <button class="delete-btn" onclick="hapusBunga(${i}); event.stopPropagation()">×</button>
+          <img src="${item.foto}" onclick="bukaPopup('${item.foto}')">
+          <p><b>${item.nama}</b></p>
+        `;
+        daftar.appendChild(div);
+      });
+    }
+
+    function bukaPopup(src) {
+      document.getElementById('popupImg').src = src;
+      document.getElementById('popup').classList.add('active');
+    }
+
+    function tutupPopup() {
+      document.getElementById('popup').classList.remove('active');
+    }
+
+    window.onload = () => {
+      const toko = localStorage.getItem('fotoToko');
+      if (toko) document.getElementById('gambarToko').src = toko;
+      tampilkanBunga();
+    }
+  </script>
+
+</body>
+</html>
